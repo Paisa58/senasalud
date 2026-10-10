@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E6B7A">
+<meta name="description" content="Señasalud ayuda a facilitar la comunicación en consultas médicas mediante frases claras y texto grande.">
+<title>Señasalud — Tu consulta, a la vista</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{
+  --bg:#F5F1E9; --card:#FFFFFF; --ink:#1F2426; --muted:#6E6A62;
+  --teal:#0E6B7A; --teal-dark:#0A5561; --teal-soft:#E2EEF0;
+  --line:#E6E0D5; --radius:22px; --shadow:0 2px 10px rgba(60,50,30,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+button,input,textarea{font:inherit}
+button{touch-action:manipulation}
+.serif{font-family:Georgia,'Times New Roman',serif}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+.eyebrow{color:var(--teal);letter-spacing:.14em;text-transform:uppercase;font-size:13px;font-weight:700;margin:8px 0 6px}
+h1.serif{font-size:clamp(30px,8vw,38px);line-height:1.1;margin-bottom:10px}
+h2.serif{font-size:26px;margin:14px 0 8px}
+.lede{color:var(--muted);font-size:16px;line-height:1.5;margin-bottom:18px}
+.hero-img{width:100%;border-radius:24px;display:block;margin:16px 0;box-shadow:var(--shadow)}
+.btn{display:block;width:100%;border:none;cursor:pointer;border-radius:999px;padding:16px;font-size:17px;font-weight:650;text-align:center;text-decoration:none;transition:transform .12s,background .12s}
+.btn:active{transform:scale(.985)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-teal:active{background:var(--teal-dark)}
+.btn-ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.big-card{background:var(--card);border-radius:var(--radius);padding:18px 16px;box-shadow:var(--shadow);cursor:pointer;border:1.5px solid var(--line);transition:transform .12s}
+.big-card:active{transform:scale(.98)}
+.big-card .ic{font-size:26px;color:var(--teal);margin-bottom:12px}
+.big-card h3{font-size:17px;margin-bottom:4px}
+.big-card p{color:var(--muted);font-size:13.5px;line-height:1.4}
+.step{display:flex;gap:14px;margin:16px 0;align-items:flex-start}
+.step .num{color:var(--teal);font-weight:700;font-size:18px;min-width:34px;font-family:Georgia,serif}
+.step h3{font-size:17px;margin-bottom:3px}
+.step p{color:var(--muted);font-size:14px;line-height:1.4}
+.disclaimer{color:var(--muted);font-size:13px;line-height:1.5;margin:22px 0}
+nav.tabbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:40;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabbar a{flex:1;text-align:center;padding:10px 0 9px;color:var(--muted);text-decoration:none;font-size:12px;display:flex;flex-direction:column;gap:3px;align-items:center}
+nav.tabbar a .ic{font-size:21px;line-height:1}
+nav.tabbar a.active{color:var(--teal);font-weight:700}
+.seg{display:flex;background:#EAE5DB;border-radius:999px;padding:4px;margin:14px 0}
+.seg button{flex:1;border:none;background:transparent;padding:11px 8px;border-radius:999px;font-size:15px;font-weight:650;color:var(--muted);cursor:pointer}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+.row-chips{display:flex;gap:9px;margin:10px 0 16px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:10px 14px;font-size:14px;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.hscroll{display:flex;gap:9px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.hscroll .chip{white-space:nowrap;flex:0 0 auto}
+.phrase-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:28px}
+.pcard{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:17px 15px;min-height:100px;cursor:pointer;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:center;gap:8px;overflow-wrap:anywhere}
+.pcard:active{transform:scale(.985)}
+.pcard .ic{font-size:24px;color:var(--teal)}
+.pcard h3{font-size:16px;line-height:1.3}
+.plist{display:flex;flex-direction:column;gap:12px;padding-bottom:28px}
+.plist .pcard{width:100%;min-height:0;align-items:flex-start}
+.tag{color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.search{width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:15px 18px;font-size:16px;margin:6px 0 16px;outline:none}
+.search:focus,.form input:focus,.form textarea:focus{border-color:var(--teal)}
+.count{color:var(--muted);font-size:14px;margin-bottom:12px}
+.form label{display:block;font-size:15px;font-weight:650;margin:18px 0 8px}
+.form input,.form textarea{width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:15px;padding:14px;font-size:16px;outline:none;font-family:inherit;color:var(--ink)}
+.form textarea{min-height:100px;resize:vertical}
+.addrow{display:flex;gap:9px}
+.addrow input{flex:1;min-width:0}
+.plus{width:52px;border:none;border-radius:15px;background:#EAE5DB;font-size:25px;cursor:pointer;color:var(--ink);flex:0 0 auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.med-note{background:var(--teal-soft);border-radius:16px;padding:14px 15px;color:var(--teal-dark);font-size:14px;line-height:1.45;margin-top:14px;overflow-wrap:anywhere}
+.pill-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pill{background:var(--teal-soft);color:var(--teal-dark);border-radius:999px;padding:8px 12px;font-size:14px;overflow-wrap:anywhere}
+.overlay{position:fixed;inset:0;background:var(--bg);z-index:100;display:none;flex-direction:column;padding:calc(18px + env(safe-area-inset-top)) 22px calc(18px + env(safe-area-inset-bottom));overflow:auto}
+.overlay.open{display:flex}
+.ov-close{align-self:flex-end;background:#EAE5DB;border:none;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer;flex:0 0 auto}
+.ov-cat{color:var(--teal);letter-spacing:.13em;text-transform:uppercase;font-size:13px;font-weight:700;margin:18px 0 10px}
+.ov-title{font-family:Georgia,serif;font-size:clamp(32px,9vw,52px);line-height:1.12;margin-bottom:16px;overflow-wrap:anywhere}
+.ov-desc{font-size:clamp(18px,4.6vw,23px);color:var(--ink);line-height:1.45;margin-bottom:12px;overflow-wrap:anywhere}
+.ov-sena{color:var(--muted);font-size:15px;line-height:1.5;margin-top:12px;white-space:pre-line}
+.ov-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 4px}
+.ov-btns .btn{font-size:15px;padding:15px 10px}
+.answer-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:14px}
+.answer-row .btn{font-size:16px;padding:15px 6px}
+.page{display:none}
+.page.active{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.empty{padding:18px;color:var(--muted);text-align:center;background:#fff;border-radius:16px}
+@media (min-width:561px){body{border-left:1px solid var(--line);border-right:1px solid var(--line);min-height:100vh;max-width:560px;margin:0 auto}nav.tabbar{left:50%;right:auto;transform:translateX(-50%);width:min(560px,100%)}}
+@media (max-width:360px){.wrap{padding:0 14px}.grid2,.phrase-grid{gap:9px}.big-card{padding:15px 12px}.pcard{padding:14px 12px}.ov-btns{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section class="page active" id="page-inicio">
+  <div class="wrap">
+    <p class="eyebrow">Señasalud</p>
+    <h1 class="serif">Tu consulta,<br>a la vista.</h1>
+    <p class="lede">Armá una frase y mostrá el teléfono. El médico puede leerla o escucharla. Para situaciones cotidianas, sin esperar un intérprete.</p>
+    <svg class="hero-img" viewBox="0 0 520 240" role="img" aria-label="Ilustración de manos comunicándose en una consulta médica">
+      <rect width="520" height="240" rx="24" fill="#EFE8DC"/>
+      <rect x="40" y="150" width="440" height="14" rx="7" fill="#DED4C2"/>
+      <path d="M120 150 q-6-40 18-58 q14-10 20 2 l10 20 12-34 q4-12 14-8 q8 4 4 16 l-8 30 26-16 q10-6 16 4 q4 8-6 14 l-34 22 q-18 12-36 8 q-22-4-36 0z" fill="#C98E6B"/>
+      <path d="M290 150 q-4-28 16-40 q12-8 18 2 l8 14 10-24 q4-10 12-6 q8 4 4 14 l-8 24 20-12 q9-5 14 3 q4 7-5 12 l-28 18 q-15 9-30 6 q-19-3-31 1z" fill="#B87B5C"/>
+      <circle cx="420" cy="120" r="34" fill="none" stroke="#0E6B7A" stroke-width="6"/>
+      <circle cx="420" cy="120" r="10" fill="#0E6B7A"/>
+      <path d="M400 154 l-14 30 M440 154 l14 30" stroke="#0E6B7A" stroke-width="6" stroke-linecap="round"/>
+      <rect x="60" y="30" width="110" height="14" rx="7" fill="#DED4C2"/>
+      <rect x="60" y="54" width="70" height="14" rx="7" fill="#DED4C2"/>
+    </svg>
+    <button class="btn btn-teal" onclick="go('consulta')">Empezar consulta →</button>
+    <div class="grid2">
+      <div class="big-card" onclick="go('pasaporte')"><div class="ic">🪪</div><h3>Pasaporte</h3><p>Mostrar información importante</p></div>
+      <div class="big-card" onclick="go('consulta');setMode('medico')"><div class="ic">🔔</div><h3>Sala de espera</h3><p>Mostrar que no oís el llamado</p></div>
+      <div class="big-card" onclick="go('consulta');setMode('yo');setBuilder('frases');catSel='Urgencia';renderCats();renderGrid()"><div class="ic">🩺</div><h3>Frases rápidas</h3><p>Dolor, urgencia, sí y no</p></div>
+      <div class="big-card" onclick="go('frases')"><div class="ic">📖</div><h3>Diccionario</h3><p>Buscar una frase</p></div>
+    </div>
+    <h2 class="serif">Cómo funciona</h2>
+    <div class="step"><span class="num">01</span><div><h3>Elegí o armá una frase</h3><p>Podés seleccionar una frase lista o indicar zona, síntoma, duración e intensidad.</p></div></div>
+    <div class="step"><span class="num">02</span><div><h3>Mostrá el teléfono</h3><p>El médico lee el mensaje o toca “Decir en voz alta”.</p></div></div>
+    <div class="step"><span class="num">03</span><div><h3>Respondé con un toque</h3><p>Usá Sí, No o No sé para contestar preguntas sencillas.</p></div></div>
+    <p class="disclaimer">Señasalud es una ayuda de comunicación, no una herramienta de diagnóstico ni una traducción automática de lengua de señas. No reemplaza a un intérprete en situaciones complejas o de alto riesgo.</p>
+  </div>
+</section>
+
+<section class="page" id="page-consulta">
+  <div class="wrap">
+    <p class="eyebrow">Consulta</p>
+    <h1 class="serif" id="consulta-title">Vos hablás</h1>
+    <div class="seg" id="modo-seg">
+      <button class="on" onclick="setMode('yo')">Yo</button>
+      <button onclick="setMode('medico')">Médico</button>
+    </div>
+    <div id="modo-yo">
+      <div class="seg" id="seg-constructor">
+        <button class="on" onclick="setBuilder('frases')">Frases</button>
+        <button onclick="setBuilder('armar')">Armar frase</button>
+      </div>
+      <div id="builder-frases">
+        <div class="hscroll" id="cat-chips"></div>
+        <div class="phrase-grid" id="phrase-grid"></div>
+      </div>
+      <div id="builder-armar" style="display:none">
+        <p class="lede" style="margin-top:6px">Elegí una opción de cada grupo. La frase se construye con tus selecciones.</p>
+        <div id="armar-groups"></div>
+        <button class="btn btn-teal" style="margin-top:12px" onclick="showArmar()">Mostrar frase →</button>
+      </div>
+    </div>
+    <div id="modo-medico" style="display:none">
+      <p class="lede" style="margin-top:6px">Pasale el teléfono al médico. Puede escribir o dictar una frase. Después, respondé con un toque.</p>
+      <button class="btn btn-ghost" onclick="escuchar()">🎙️ Dictar lo que dice el médico</button>
+      <div id="escucha-out" class="med-note" style="display:none" aria-live="polite"></div>
+      <div class="form" style="margin-top:14px"><label for="medico-texto">O escribir el mensaje del médico</label><textarea id="medico-texto" placeholder="El médico puede escribir acá…"></textarea><button class="btn btn-ghost" style="margin-top:9px" onclick="mostrarTextoMedico()">Mostrar mensaje</button></div>
+      <div class="answer-row">
+        <button class="btn btn-teal" onclick="responder('Sí')">Sí</button>
+        <button class="btn btn-ghost" onclick="responder('No')">No</button>
+        <button class="btn btn-ghost" onclick="responder('No sé')">No sé</button>
+      </div>
+      <div id="respuesta-out" style="margin-top:16px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-pasaporte">
+  <div class="wrap" id="pasaporte-form">
+    <p class="eyebrow">Pasaporte</p>
+    <h1 class="serif">Tu información de salud.</h1>
+    <p class="lede">Completalo en tu dispositivo y mostralo cuando lo necesites. Los datos se guardan localmente en este navegador.</p>
+    <div class="med-note">Privacidad: evitá usar un dispositivo compartido. Los datos guardados en el navegador no están cifrados por esta aplicación. No incluyas información que no quieras dejar almacenada en el teléfono.</div>
+    <div class="form" style="margin-top:10px">
+      <label for="pf-nombre">Nombre</label><input id="pf-nombre" autocomplete="name" placeholder="Cómo te llamás">
+      <label for="pf-fnac">Fecha de nacimiento</label><input id="pf-fnac" type="date">
+      <label>Cómo presentarte</label>
+      <div class="row-chips" data-group="presenta"><button type="button" class="chip on">Persona sorda</button><button type="button" class="chip">Soy sordo</button><button type="button" class="chip">Soy sorda</button></div>
+      <label>Me comunico en</label>
+      <div class="row-chips" data-group="comunica"><button type="button" class="chip on">Lengua de señas</button><button type="button" class="chip">Escritura</button><button type="button" class="chip">Lectura de labios</button></div>
+      <label for="pf-alergia">Alergias</label><div class="addrow"><input id="pf-alergia" placeholder="Ej. penicilina"><button class="plus" type="button" onclick="addItem('alergias','pf-alergia')" aria-label="Agregar alergia">+</button></div><div class="pill-list" id="list-alergias"></div>
+      <label for="pf-med">Medicamentos</label><div class="addrow"><input id="pf-med" placeholder="Nombre y dosis"><button class="plus" type="button" onclick="addItem('meds','pf-med')" aria-label="Agregar medicamento">+</button></div><div class="pill-list" id="list-meds"></div>
+      <label for="pf-cond">Condiciones de salud</label><div class="addrow"><input id="pf-cond" placeholder="Ej. diabetes, asma"><button class="plus" type="button" onclick="addItem('conds','pf-cond')" aria-label="Agregar condición">+</button></div><div class="pill-list" id="list-conds"></div>
+      <label for="pf-cobertura">Cobertura / obra social</label><input id="pf-cobertura" placeholder="Opcional">
+      <label>Contacto de emergencia</label><div class="two"><input id="pf-ce-nombre" autocomplete="off" placeholder="Nombre" aria-label="Nombre del contacto"><input id="pf-ce-par" placeholder="Parentesco" aria-label="Parentesco"></div>
+      <input id="pf-ce-tel" placeholder="Teléfono" type="tel" autocomplete="tel" style="margin-top:10px" aria-label="Teléfono de emergencia">
+      <label for="pf-notas">Notas para el médico</label><textarea id="pf-notas" placeholder="Algo importante que deba saber"></textarea>
+    </div>
+    <div class="two" style="margin:20px 0 30px">
+      <button class="btn btn-ghost" onclick="cargarEjemplo()">Cargar ejemplo</button>
+      <button class="btn btn-teal" onclick="mostrarPasaporte()">Mostrar pasaporte</button>
+    </div>
+    <button class="btn btn-ghost" style="margin-bottom:28px" onclick="borrarPasaporte()">Borrar datos guardados</button>
+  </div>
+</section>
+
+<section class="page" id="page-frases">
+  <div class="wrap">
+    <p class="eyebrow">Diccionario</p><h1 class="serif">Todas las frases.</h1>
+    <p class="lede">Buscá una palabra y tocá la frase para mostrarla en grande.</p>
+    <input class="search" id="search" placeholder="Dolor, alergia, turno…" oninput="renderFrases()" aria-label="Buscar frases">
+    <p class="count" id="frase-count"></p><div class="plist" id="frase-list"></div>
+  </div>
+</section>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="ov-title">
+  <button class="ov-close" onclick="closeOverlay()" aria-label="Cerrar">✕</button>
+  <p class="ov-cat" id="ov-cat"></p><h2 class="ov-title" id="ov-title"></h2>
+  <p class="ov-desc" id="ov-desc"></p><p class="ov-sena" id="ov-sena"></p>
+  <div class="ov-btns"><button class="btn btn-teal" onclick="hablar()">🔊 Decir en voz alta</button><button class="btn btn-ghost" onclick="closeOverlay()">Volver</button></div>
+</div>
+
+<nav class="tabbar" aria-label="Navegación principal">
+  <a href="#inicio" data-tab="inicio" class="active"><span class="ic">🏠</span>Inicio</a>
+  <a href="#consulta" data-tab="consulta"><span class="ic">🩺</span>Consulta</a>
+  <a href="#pasaporte" data-tab="pasaporte"><span class="ic">🪪</span>Pasaporte</a>
+  <a href="#frases" data-tab="frases"><span class="ic">📖</span>Frases</a>
+</nav>
+
+<script>
+'use strict';
+const FRASES = [
+ {cat:'Presentarme',ic:'🧏',t:'Soy una persona sorda',d:'No oigo. Por favor, mire la pantalla o escriba lo que necesita decirme.'},
+ {cat:'Presentarme',ic:'🤟',t:'Uso lengua de señas',d:'Me comunico en lengua de señas. Esta aplicación muestra frases escritas, pero no traduce automáticamente la lengua de señas.'},
+ {cat:'Presentarme',ic:'🧑‍💼',t:'Necesito intérprete',d:'Necesito un intérprete de lengua de señas para esta consulta.'},
+ {cat:'Presentarme',ic:'✍️',t:'Escriba, por favor',d:'Por favor, escriba lo que quiere decirme. No siempre puedo comprender leyendo los labios.'},
+ {cat:'Presentarme',ic:'😊',t:'Míreme al hablar',d:'Por favor, míreme de frente y hable con claridad. Puedo intentar leer los labios.'},
+ {cat:'Presentarme',ic:'😷',t:'Necesito ver su boca',d:'Si es seguro y está permitido, necesito ver su boca para intentar leer los labios.'},
+ {cat:'Presentarme',ic:'❓',t:'No entiendo',d:'No entendí. ¿Puede repetirlo con palabras más simples o escribirlo?'},
+ {cat:'Presentarme',ic:'🪪',t:'Este es mi pasaporte de salud',d:'Acá está mi información de salud, mis alergias y mis medicamentos.'},
+ {cat:'Dónde',ic:'🧠',t:'Cabeza',d:'Siento una molestia o dolor en la cabeza.'},
+ {cat:'Dónde',ic:'👤',t:'Cara, ojos u oídos',d:'El problema está en la cara, los ojos, los oídos o la garganta.'},
+ {cat:'Dónde',ic:'❤️',t:'Pecho',d:'Siento una molestia en el pecho.'},
+ {cat:'Dónde',ic:'⭕',t:'Abdomen o panza',d:'Siento una molestia en el abdomen o la panza.'},
+ {cat:'Dónde',ic:'🧍',t:'Espalda',d:'El problema está en la espalda.'},
+ {cat:'Dónde',ic:'✋',t:'Brazo o mano',d:'El problema está en el brazo, la muñeca o la mano.'},
+ {cat:'Dónde',ic:'🦵',t:'Pierna o pie',d:'El problema está en la pierna, la rodilla o el pie.'},
+ {cat:'Dónde',ic:'💧',t:'Piel',d:'Tengo una molestia en la piel, como una mancha, herida o picazón.'},
+ {cat:'Dónde',ic:'🌬️',t:'Respiración',d:'Tengo dificultad o molestias al respirar.'},
+ {cat:'Qué siento',ic:'⚡',t:'Dolor',d:'Tengo dolor.'},
+ {cat:'Qué siento',ic:'🌡️',t:'Fiebre',d:'Tengo fiebre o siento el cuerpo muy caliente.'},
+ {cat:'Qué siento',ic:'〰️',t:'Mareo',d:'Estoy mareado/a. Siento que todo da vueltas o pierdo el equilibrio.'},
+ {cat:'Qué siento',ic:'🤢',t:'Náuseas',d:'Tengo náuseas o ganas de vomitar.'},
+ {cat:'Qué siento',ic:'🤮',t:'Vómitos',d:'Tuve vómitos.'},
+ {cat:'Qué siento',ic:'😴',t:'Cansancio',d:'Me siento muy cansado/a o sin energía.'},
+ {cat:'Qué siento',ic:'🩸',t:'Sangrado',d:'Tengo un sangrado.'},
+ {cat:'Qué siento',ic:'🔥',t:'Picazón',d:'Tengo picazón.'},
+ {cat:'Urgencia',ic:'🚨',t:'Necesito atención urgente',d:'Necesito que me evalúen ahora. Por favor, ayúdeme a comunicarme.'},
+ {cat:'Urgencia',ic:'💊',t:'Posible reacción alérgica',d:'Creo que podría estar teniendo una reacción alérgica. Por favor, evalúeme.'},
+ {cat:'Turno',ic:'🗓️',t:'Tengo turno',d:'Tengo un turno para hoy. ¿Puede indicarme dónde debo esperar?'},
+ {cat:'Turno',ic:'🔔',t:'No oigo el llamado',d:'Soy una persona sorda. ¿Puede avisarme con un gesto, por escrito o acercándose cuando me llamen?'},
+ {cat:'Receta',ic:'📄',t:'Necesito una receta',d:'Necesito consultar por una receta o la renovación de un medicamento.'},
+ {cat:'Receta',ic:'🧪',t:'Vengo por estudios',d:'Vengo por los resultados de mis estudios o análisis.'},
+ {cat:'Consulta',ic:'❔',t:'¿Qué tengo que hacer?',d:'Por favor, escriba las indicaciones para que pueda revisarlas después.'},
+ {cat:'Consulta',ic:'🕒',t:'¿Cuándo vuelvo?',d:'¿Cuándo debo volver a consultar? Por favor, escriba la fecha o el plazo.'},
+ {cat:'Consulta',ic:'💊',t:'¿Cómo tomo este medicamento?',d:'Por favor, escriba cómo debo tomar este medicamento, en qué dosis y durante cuánto tiempo.'}
+];
+const ARMAR = {
+ 'Zona':['la cabeza','la cara o los oídos','el pecho','el abdomen','la espalda','el brazo o la mano','la pierna o el pie','la piel','todo el cuerpo'],
+ 'Síntoma':['dolor','fiebre','mareo','náuseas','vómitos','cansancio','picazón','sangrado','dificultad para respirar'],
+ 'Desde cuándo':['hoy','desde ayer','hace 3 días','hace una semana','hace más de un mes'],
+ 'Intensidad':['leve','moderada','fuerte','insoportable']
+};
+let armarSel = {};
+let mode = 'yo';
+let builder = 'frases';
+let catSel = 'Presentarme';
+let ovText = '';
+let store = {alergias:[],meds:[],conds:[]};
+
+function go(tab){
+ const target=document.getElementById('page-'+tab);
+ if(!target)return;
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ target.classList.add('active');
+ document.querySelectorAll('nav.tabbar a').forEach(a=>a.classList.toggle('active',a.dataset.tab===tab));
+ window.scrollTo({top:0,behavior:'instant' in window ? 'instant':'auto'});
+}
+document.querySelectorAll('nav.tabbar a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.tab);}));
+
+function setMode(m){
+ mode=m;
+ document.querySelectorAll('#modo-seg button').forEach((b,i)=>b.classList.toggle('on',(i===0&&m==='yo')||(i===1&&m==='medico')));
+ document.getElementById('modo-yo').style.display=m==='yo'?'block':'none';
+ document.getElementById('modo-medico').style.display=m==='medico'?'block':'none';
+ document.getElementById('consulta-title').textContent=m==='yo'?'Vos hablás':'El médico habla';
+}
+function setBuilder(b){
+ builder=b;
+ document.querySelectorAll('#seg-constructor button').forEach((x,i)=>x.classList.toggle('on',(i===0&&b==='frases')||(i===1&&b==='armar')));
+ document.getElementById('builder-frases').style.display=b==='frases'?'block':'none';
+ document.getElementById('builder-armar').style.display=b==='armar'?'block':'none';
+}
+function renderCats(){
+ const cats=[...new Set(FRASES.map(p=>p.cat))];
+ const el=document.getElementById('cat-chips');el.innerHTML='';
+ cats.forEach(c=>{
+  const b=document.createElement('button');b.type='button';b.className='chip'+(c===catSel?' on':'');b.textContent=c;
+  b.onclick=()=>{catSel=c;renderCats();renderGrid();};el.appendChild(b);
+ });
+}
+function cardHTML(p){
+ const card=document.createElement('div');card.className='pcard';card.tabIndex=0;card.setAttribute('role','button');
+ const ic=document.createElement('div');ic.className='ic';ic.textContent=p.ic||'💬';
+ const title=document.createElement('h3');title.textContent=p.t;
+ card.append(ic,title);card.addEventListener('click',()=>openOverlay(p));
+ card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openOverlay(p);}});
+ return card;
+}
+function renderGrid(){
+ const g=document.getElementById('phrase-grid');g.innerHTML='';
+ FRASES.filter(p=>p.cat===catSel).forEach(p=>g.appendChild(cardHTML(p)));
+}
+function renderArmar(){
+ const el=document.getElementById('armar-groups');el.innerHTML='';
+ Object.entries(ARMAR).forEach(([group,opts])=>{
+  const lab=document.createElement('p');lab.className='tag';lab.style.margin='14px 0 8px';lab.textContent=group.toUpperCase();el.appendChild(lab);
+  const row=document.createElement('div');row.className='row-chips';
+  opts.forEach(opt=>{
+   const b=document.createElement('button');b.type='button';b.className='chip'+(armarSel[group]===opt?' on':'');b.textContent=opt;
+   b.onclick=()=>{armarSel[group]=opt;renderArmar();};row.appendChild(b);
+  });
+  el.appendChild(row);
+ });
+}
+function showArmar(){
+ const z=armarSel['Zona'],s=armarSel['Síntoma'],c=armarSel['Desde cuándo'],i=armarSel['Intensidad'];
+ if(!z||!s||!c||!i){alert('Elegí una opción de cada grupo.');return;}
+ const title=s.charAt(0).toUpperCase()+s.slice(1)+' en '+z;
+ const desc=`Tengo ${s} en ${z}, ${c}. La intensidad es ${i}.`;
+ openOverlay({cat:'Frase armada',t:title,d:desc});
+}
+function escuchar(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const out=document.getElementById('escucha-out');out.style.display='block';
+ if(!SR){out.textContent='Este navegador no permite dictado por voz. El médico puede escribir el mensaje en el campo de abajo.';return;}
+ const r=new SR();r.lang='es-AR';r.interimResults=false;r.maxAlternatives=1;
+ out.textContent='Escuchando… hablá ahora.';
+ r.onresult=e=>{const text=e.results?.[0]?.[0]?.transcript||'';out.textContent=text?'El médico dijo: “'+text+'”':'No se reconoció el mensaje.';document.getElementById('medico-texto').value=text;};
+ r.onerror=()=>{out.textContent='No se pudo escuchar. Revisá el permiso del micrófono o escribí el mensaje.';};
+ r.onend=()=>{if(out.textContent==='Escuchando… hablá ahora.')out.textContent='No se detectó voz. Probá de nuevo o escribí el mensaje.';};
+ try{r.start();}catch(e){out.textContent='No se pudo iniciar el micrófono. Probá de nuevo o escribí el mensaje.';}
+}
+function mostrarTextoMedico(){
+ const txt=document.getElementById('medico-texto').value.trim();
+ if(!txt){alert('El médico todavía no escribió ningún mensaje.');return;}
+ openOverlay({cat:'Mensaje del médico',t:txt,d:'Leé el mensaje y, si corresponde, respondé con Sí, No o No sé.'});
+}
+function responder(txt){openOverlay({cat:'Mi respuesta',t:txt,d:'Respuesta breve para mostrar al médico.'});}
+
+function openOverlay(p){
+ const title=p.t||'Mensaje';
+ const desc=p.d||'';
+ ovText=[title,desc].filter(Boolean).join('. ');
+ document.getElementById('ov-cat').textContent=p.cat||'';
+ document.getElementById('ov-title').textContent=title;
+ document.getElementById('ov-desc').textContent=desc;
+ document.getElementById('ov-sena').textContent=p.s||'';
+ document.getElementById('overlay').classList.add('open');
+ document.getElementById('overlay').scrollTop=0;
+}
+function closeOverlay(){
+ document.getElementById('overlay').classList.remove('open');
+ if('speechSynthesis' in window)window.speechSynthesis.cancel();
+}
+function hablar(){
+ if(!('speechSynthesis' in window)){alert('Este navegador no admite lectura en voz alta.');return;}
+ window.speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(ovText);u.lang='es-AR';u.rate=.92;
+ window.speechSynthesis.speak(u);
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeOverlay();});
+
+function renderFrases(){
+ const q=document.getElementById('search').value.toLocaleLowerCase('es').trim();
+ const list=document.getElementById('frase-list');list.innerHTML='';
+ const results=FRASES.filter(p=>!q||[p.t,p.d,p.cat].some(v=>v.toLocaleLowerCase('es').includes(q)));
+ document.getElementById('frase-count').textContent=results.length+' frases';
+ if(!results.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='No encontramos frases con esa búsqueda. Probá con otra palabra.';list.appendChild(empty);return;}
+ results.forEach(p=>{
+  const card=document.createElement('div');card.className='pcard';card.tabIndex=0;card.setAttribute('role','button');
+  const cat=document.createElement('p');cat.className='tag';cat.textContent=p.cat;
+  const title=document.createElement('h3');title.textContent=p.t;
+  const desc=document.createElement('p');desc.style.cssText='color:var(--muted);font-size:14px;line-height:1.4';desc.textContent=p.d;
+  card.append(cat,title,desc);card.onclick=()=>openOverlay(p);
+  card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openOverlay(p);}};
+  list.appendChild(card);
+ });
+}
+
+function addItem(key,inputId){
+ const input=document.getElementById(inputId);const value=input.value.trim();
+ if(!value)return;
+ if(!Array.isArray(store[key]))store[key]=[];
+ store[key].push(value);input.value='';renderLists();savePass();
+}
+function renderLists(){
+ const mapping={alergias:'alergias',meds:'meds',conds:'conds'};
+ Object.entries(mapping).forEach(([key,id])=>{
+  const el=document.getElementById('list-'+id);el.innerHTML='';
+  (store[key]||[]).forEach((value,index)=>{
+   const b=document.createElement('button');b.type='button';b.className='pill';b.textContent=value+'  ×';b.title='Tocá para quitar '+value;
+   b.onclick=()=>{store[key].splice(index,1);renderLists();savePass();};el.appendChild(b);
+  });
+ });
+}
+document.querySelectorAll('[data-group]').forEach(group=>{
+ group.querySelectorAll('.chip').forEach(chip=>chip.addEventListener('click',()=>{
+  group.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));chip.classList.add('on');savePass();
+ }));
+});
+function chipVal(group){const c=document.querySelector(`[data-group="${group}"] .chip.on`);return c?c.textContent:'';}
+function val(id){return document.getElementById(id).value;}
+function setv(id,value){document.getElementById(id).value=value||'';}
+function selChip(group,text){document.querySelectorAll(`[data-group="${group}"] .chip`).forEach(c=>c.classList.toggle('on',c.textContent===text));}
+function savePass(){
+ const data={nombre:val('pf-nombre'),fnac:val('pf-fnac'),presenta:chipVal('presenta'),comunica:chipVal('comunica'),
+  cobertura:val('pf-cobertura'),ceN:val('pf-ce-nombre'),ceP:val('pf-ce-par'),ceT:val('pf-ce-tel'),notas:val('pf-notas'),listas:store};
+ try{localStorage.setItem('senasalud_pasaporte',JSON.stringify(data));}catch(e){}
+}
+function loadPass(){
+ try{
+  const raw=localStorage.getItem('senasalud_pasaporte');if(!raw)return;
+  const d=JSON.parse(raw);
+  setv('pf-nombre',d.nombre);setv('pf-fnac',d.fnac);setv('pf-cobertura',d.cobertura);
+  setv('pf-ce-nombre',d.ceN);setv('pf-ce-par',d.ceP);setv('pf-ce-tel',d.ceT);setv('pf-notas',d.notas);
+  store={alergias:[],meds:[],conds:[],...(d.listas||{})};
+  selChip('presenta',d.presenta||'Persona sorda');selChip('comunica',d.comunica||'Lengua de señas');
+  renderLists();
+ }catch(e){store={alergias:[],meds:[],conds:[]};}
+}
+function cargarEjemplo(){
+ setv('pf-nombre','María Gómez');setv('pf-fnac','1990-04-15');
+ selChip('presenta','Persona sorda');selChip('comunica','Escritura');
+ store={alergias:['Penicilina'],meds:['Metformina 500 mg — ejemplo ficticio'],conds:['Diabetes tipo 2 — ejemplo ficticio']};
+ setv('pf-cobertura','Cobertura de ejemplo');setv('pf-ce-nombre','Juan Gómez');setv('pf-ce-par','Hermano');setv('pf-ce-tel','');setv('pf-notas','Prefiero que escriba las indicaciones para llevarlas a casa.');
+ renderLists();savePass();
+}
+function mostrarPasaporte(){
+ const f=id=>val(id).trim()||'No informado';
+ const section=(key,label)=> (store[key]||[]).length?label+': '+store[key].join('; '):label+': No informado';
+ const desc=[
+  chipVal('presenta')||'Persona sorda',
+  'Comunicación: '+(chipVal('comunica')||'No informada'),
+  'Nacimiento: '+f('pf-fnac'),
+  section('alergias','Alergias'),
+  section('meds','Medicamentos'),
+  section('conds','Condiciones de salud'),
+  'Cobertura: '+f('pf-cobertura'),
+  'Contacto de emergencia: '+f('pf-ce-nombre')+' ('+f('pf-ce-par')+') — '+f('pf-ce-tel'),
+  'Notas: '+f('pf-notas')
+ ].join('\n\n');
+ savePass();
+ openOverlay({cat:'Pasaporte de salud',t:f('pf-nombre'),d:desc});
+}
+function borrarPasaporte(){
+ if(!confirm('¿Querés borrar del dispositivo todos los datos guardados del pasaporte?'))return;
+ try{localStorage.removeItem('senasalud_pasaporte');}catch(e){}
+ document.querySelectorAll('#pasaporte-form input,#pasaporte-form textarea').forEach(el=>el.value='');
+ store={alergias:[],meds:[],conds:[]};selChip('presenta','Persona sorda');selChip('comunica','Lengua de señas');renderLists();
+}
+['pf-nombre','pf-fnac','pf-cobertura','pf-ce-nombre','pf-ce-par','pf-ce-tel','pf-notas'].forEach(id=>document.getElementById(id).addEventListener('input',savePass));
+
+renderCats();renderGrid();renderArmar();renderFrases();loadPass();
+if('serviceWorker' in navigator){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
